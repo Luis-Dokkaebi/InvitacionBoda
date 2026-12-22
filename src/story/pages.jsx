@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { STORY } from './content.js';
+import { mapLinks } from '../maps.js';
 import { gsap, drawSvg, handwrite, textIn, typewrite } from './anim.js';
 import {
   CanPhones,
@@ -229,9 +230,35 @@ function Venue() {
       <p className="venue-time">
         <span className="venue-time-label">a las</span> {venue.time}
       </p>
+      <VenueMap />
       <div className="venue-toast">
         <ToastCouple />
       </div>
+    </div>
+  );
+}
+
+// Botón para abrir la ubicación en la app de mapas (y links a otras apps si hay coordenadas).
+function VenueMap() {
+  const [main, ...others] = mapLinks();
+  return (
+    <div className="venue-map">
+      <a className="venue-map-cta" href={main.href} target="_blank" rel="noopener noreferrer">
+        <span aria-hidden="true">📍</span> {STORY.venue.map.cta}
+      </a>
+      {others.length > 0 && (
+        <p className="venue-map-others">
+          o ábrelo en{' '}
+          {others.map((link, i) => (
+            <span key={link.id}>
+              {i > 0 && ' · '}
+              <a href={link.href} target="_blank" rel="noopener noreferrer">
+                {link.label}
+              </a>
+            </span>
+          ))}
+        </p>
+      )}
     </div>
   );
 }
@@ -243,6 +270,7 @@ function buildVenue(tl, root) {
   drawSvg(tl, root.querySelector('.venue-stairs .draw-svg'), '>', { duration: 1.3 });
   typewrite(tl, root.querySelector('.venue-dress'), '>-0.1');
   textIn(tl, q('.venue-time'), '>', { duration: 0.6 });
+  textIn(tl, q('.venue-map'), '>-0.2', { duration: 0.6 });
   drawSvg(tl, root.querySelector('.venue-toast .draw-svg'), '>-0.1', { duration: 1.3 });
 }
 

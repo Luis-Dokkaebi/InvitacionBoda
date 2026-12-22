@@ -47,6 +47,7 @@ npx vercel dev
 ### Personalizar el cuento
 
 - Textos (fecha, salón, hora, obsequios, etc.): `src/story/content.js`.
+- Ubicación del salón: `venue.map` en `src/story/content.js`. El botón "Cómo llegar" (página 5 y pantalla de gracias) abre Google Maps; si llenas `lat` y `lng` también aparecen Waze y Apple Maps.
 - Música de fondo: `public/musica.m4a`. Empieza al tocar "Abrir invitación" (los navegadores no permiten sonido sin un toque), sigue durante la confirmación y se puede silenciar con el botón de bocina.
 - Foto de la contraportada: copia la imagen a `public/foto.jpg`. Si no existe, aparece una ilustración en su lugar.
 - Ilustraciones: `src/story/illustrations.jsx`. Para usar tus propios SVG conserva la clase `draw-svg` y usa trazos sin relleno; los rellenos que aparecen al final llevan `fill-reveal`.

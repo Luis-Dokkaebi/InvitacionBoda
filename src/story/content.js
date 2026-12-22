@@ -34,6 +34,13 @@ export const STORY = {
       'Queremos festejar nuestra boda\ncon algo sencillo, íntimo y\ncon la gente que de verdad amamos.\nSi te llegó esto,\nconsidérate VIP en nuestro corazón:\nEres alguien importante para nosotros.',
     dressCode: '¿Qué me pongo?\nLo que quieras, excepto traje.\nAquí venimos a disfrutar.',
     time: '2:00 pm',
+    // Ubicación del salón. Con lat/lng también aparecen los botones de Waze y Apple Maps.
+    map: {
+      cta: 'Cómo llegar',
+      url: 'https://maps.app.goo.gl/KoiouTe3Z817CbqW7',
+      lat: null,
+      lng: null,
+    },
   },
   gifts: {
     title: 'Obsequios',
