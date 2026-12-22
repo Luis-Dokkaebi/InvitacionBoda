@@ -34,10 +34,12 @@ export const STORY = {
       'Queremos festejar nuestra boda\ncon algo sencillo, íntimo y\ncon la gente que de verdad amamos.\nSi te llegó esto,\nconsidérate VIP en nuestro corazón:\nEres alguien importante para nosotros.',
     dressCode: '¿Qué me pongo?\nLo que quieras, excepto traje.\nAquí venimos a disfrutar.',
     time: '2:00 pm',
-    // Ubicación del salón. Con lat/lng también aparecen los botones de Waze y Apple Maps.
+    // Ubicación del salón. Waze y Apple Maps buscan la dirección; si llenas lat/lng
+    // (mantén presionado el punto en Google Maps para copiarlas) usan el punto exacto.
     map: {
       cta: 'Cómo llegar',
       url: 'https://maps.app.goo.gl/KoiouTe3Z817CbqW7',
+      address: 'Privada de la 11 núm. 8, IMI II, 24023 San Francisco de Campeche, Camp.',
       lat: null,
       lng: null,
     },
