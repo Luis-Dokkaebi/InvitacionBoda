@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Mail, Heart, Gift, Gem, CheckCircle } from 'lucide-react';
+import { Mail, Heart, Gift, Gem, CheckCircle, MapPin } from 'lucide-react';
+import { mapLinks } from './maps.js';
+import { STORY } from './story/content.js';
 
 const topTextClass = 'text-xs tracking-widest text-gray-500 uppercase mb-4';
 
@@ -10,6 +12,8 @@ export default function WeddingInvitation() {
   const [honeypot, setHoneypot] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [sendError, setSendError] = useState('');
+
+  const [mainMap, ...otherMaps] = mapLinks();
 
   const updateRsvp = (field, value) => setRsvp((current) => ({ ...current, [field]: value }));
 
@@ -154,7 +158,37 @@ export default function WeddingInvitation() {
             <CheckCircle className="w-4 h-4" aria-hidden="true" />
             ESTADO DE INVITACIÓN: CONFIRMADA
           </div>
-          <p className="mt-8 text-center text-stone-500 italic">Nos vemos en la boda ♡</p>
+          <div className="mt-8 flex flex-col items-center gap-2 text-center">
+            <a
+              href={mainMap.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-rose-900 text-white px-6 py-3 rounded-xl font-medium hover:bg-rose-800 transition-colors flex items-center gap-2"
+            >
+              <MapPin className="w-4 h-4" aria-hidden="true" />
+              Cómo llegar al salón
+            </a>
+            <p className="text-xs text-stone-500">{STORY.venue.map.address}</p>
+            {otherMaps.length > 0 && (
+              <p className="text-sm text-stone-500">
+                o ábrelo en{' '}
+                {otherMaps.map((link, i) => (
+                  <span key={link.id}>
+                    {i > 0 && ' · '}
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-rose-900 underline underline-offset-2"
+                    >
+                      {link.label}
+                    </a>
+                  </span>
+                ))}
+              </p>
+            )}
+          </div>
+          <p className="mt-6 text-center text-stone-500 italic">Nos vemos en la boda ♡</p>
         </>
       ) : (
         <>
